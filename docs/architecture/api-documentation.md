@@ -9,8 +9,8 @@
 
 This is a reference for the REST API served by the Express backend in `src/backend/`. It
 was written from the route files (`src/backend/routes/`) and controllers
-(`src/backend/controllers/`), not from the older `Frontend-Backend API Contract Document`
-at the repository root, which no longer matches the code.
+(`src/backend/controllers/`). It replaces the previous team's API contract document, which
+no longer matched the code and was removed in the final clean-up.
 
 ---
 
