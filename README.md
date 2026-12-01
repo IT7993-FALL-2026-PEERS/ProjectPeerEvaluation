@@ -2,9 +2,10 @@
 
 Productionization, Automated Testing, and CI/CD for the PEERS Peer Evaluation System
 
-Last updated: 11/19/2026
-Status: Milestone 1 (Assessment & Planning) signed off by the sponsor on 28 Sep 2026 · Milestone 2
-(Quality Automation) began 5 Oct (review 26 Oct), and most of its test automation and CI gates already run
+Last updated: Nov 30, 2026
+Status: Milestone 1 (Assessment & Planning) signed off by the sponsor on Sep 28 · Milestone 2
+(Quality Automation) reviewed Oct 26 · Milestone 3 (Productionization) final review held Nov 30; the
+Computing Showcase is on Dec 2 and the final package is due Dec 6, 2026
 
 A web-based platform for professors to manage peer evaluations in team-based courses: create and
 manage student rosters, assign students to courses/teams, trigger email invitations, and receive
@@ -161,10 +162,10 @@ The numbers move as steps land.
 |---|---|---|---|
 | Install dependencies and build | `npm ci` and the production build (Vite) | M1 / M4 | Live (`.github/workflows/ci.yml`) |
 | Workflow lint | `actionlint` checks the workflow files themselves | M1 / M4 | Live |
-| Unit tests | Vitest and React Testing Library for the frontend (829 tests on Nov 18); Node's built-in test runner (`node:test`) for the backend (595 tests on Nov 18) | M4 / M5 | Live for both in CI on every pull request. Coverage is measured on every pull request and gated by floors that only go up (`coverage-floors.json`; lines on Nov 18: backend about 72% against a floor of 63%, frontend about 97% against a floor of 93%). The team's target is 70%, and both now meet it (`CourseManagement.js` has been split into tested components and hooks, and is now only the page that wires them together) |
-| Integration tests | Backend, database, authentication, and email, against a real MongoDB that the tests start themselves and an isolated email transport (never real student inboxes) | M4 / M5 | Live: 250 tests on Nov 18, required job `Integration (real MongoDB)` |
+| Unit tests | Vitest and React Testing Library for the frontend (829 tests on Nov 29); Node's built-in test runner (`node:test`) for the backend (606 tests on Nov 29) | M4 / M5 | Live for both in CI on every pull request. Coverage is measured on every pull request and gated by floors that only go up (`coverage-floors.json`; lines on Nov 29: backend about 72% against a floor of 63%, frontend about 97% against a floor of 93%). The team's target is 70%, and both now meet it (`CourseManagement.js` has been split into tested components and hooks, and is now only the page that wires them together) |
+| Integration tests | Backend, database, authentication, and email, against a real MongoDB that the tests start themselves and an isolated email transport (never real student inboxes) | M4 / M5 | Live: 258 tests on Nov 29, required job `Integration (real MongoDB)` |
 | Functional regression tests | At least one automated test per critical business workflow | M5 | Live: all twelve critical workflows (CW-01 to CW-12) are covered, see [`docs/requirements/critical-workflows.md`](docs/requirements/critical-workflows.md) |
-| End-to-end tests | Playwright drives the real app in a browser: student and instructor workflows, on a throwaway database with email captured, never sent | M4 / M5 | Live: 55 tests on Nov 18, plus 7 `@staging` smoke tests that run against staging after every deploy; required job `E2E smoke (Playwright)` |
+| End-to-end tests | Playwright drives the real app in a browser: student and instructor workflows, on a throwaway database with email captured, never sent | M4 / M5 | Live: 55 tests on Nov 29, plus 7 `@staging` smoke tests that run against staging after every deploy; required job `E2E smoke (Playwright)` |
 | Static analysis | ESLint: frontend (`npm run lint`) and backend (`cd src/backend && npm run lint`) | M1 / M4 | Live |
 | Container build check | `docker compose up --build --wait` builds the frontend and backend images and starts them with MongoDB, then checks the stack is healthy | M2 | Live, required job `Containers (build + compose smoke)` |
 | Dependency validation and security scan | Dependabot, OWASP Dependency Check, CodeQL code scanning, secret scanning | M3 | Live and blocking: OWASP Dependency-Check runs on every pull request, on `main`, and weekly (`.github/workflows/security.yml`) and fails on any finding with CVSS 7 or higher that is not an accepted risk (`.github/dependency-check-suppressions.xml`, each entry with an expiry date); CodeQL (GitHub default setup) scans the code on every pull request. Both are required checks. Dependabot opens weekly update pull requests (`.github/dependabot.yml`); the alerts that came from the old `react-scripts` build tooling went away with the move to Vite. Secret scanning and push protection are on. The policy, the triage and the history of the 10 findings that were accepted until the move to Vite are in [`docs/security/security-policy.md`](docs/security/security-policy.md) |
@@ -303,6 +304,7 @@ deliverables signed off by the sponsor)
 - Continuous Delivery pipeline, automated staging deployment, smoke testing
 - Automated test/build reporting, finalized technical documentation
 - Final system demonstration and repository delivery
+- Update Nov 30: final review held. Seven of the eight deliverables are done: the Continuous Delivery pipeline, automated staging deployment, smoke testing, automated reporting, technical documentation, release procedures, and the final demonstration, prepared for the Computing Showcase on Dec 2. Repository delivery remains and is due Dec 6
 
 Full per-person, per-week breakdown (sponsor-approved):
 
