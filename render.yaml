@@ -19,12 +19,8 @@ services:
     image:
       # The one tag CD moves: cd.yml points it at the image that passed the smoke tests (scripts/staging-pointer.js),
       # so a restart or scale-out brings back the last accepted version. CD deploys by digest through the hook.
+      # The package is public, so Render pulls it without a registry credential.
       url: ghcr.io/it7993-fall-2026-peers/projectpeerevaluation/backend:staging
-      # The package is private, so Render pulls it with a registry credential (Render > Account Settings or
-      # Workspace Settings > Container Registry Credentials: GitHub user name + a token with only read:packages).
-      creds:
-        fromRegistryCreds:
-          name: ghcr-peers-read
     plan: starter
     region: virginia # closest to an Atlas cluster in AWS us-east-1
     healthCheckPath: /api/health

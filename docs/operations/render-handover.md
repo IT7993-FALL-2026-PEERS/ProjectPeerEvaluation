@@ -30,13 +30,9 @@ record their email addresses.
   the smoke tests. The images behind every `rc-*` release must be kept in ghcr.io (a rollback redeploys them); there
   is no retention rule, and `staging` is the only tag that ever moves. The repository variable `BACKEND_DEPLOY`
   (`image`; `source` is the way back to building from the repository) says which way CD deploys.
-- **The registry credential expires.** The package is private, so Render pulls the image with the credential
-  `ghcr-peers-read` (set in `render.yaml`): a GitHub personal access token with the `read:packages` scope, made on
-  Khoa's account. When the token expires, or its account loses access to the package, the backend can no longer pull a new image
-  and CD's backend deploy fails at the pull. The token is named `render-ghcr-read` and expires on Dec 31, 2026 (checked
-  on Nov 6, 2026), 25 days after final delivery. Before handing over, the next
-  owner creates their own token with `read:packages` and replaces the credential in Render (a registry credential
-  is a Render account setting); nothing in the repository changes.
+- **The image package is public.** Render pulls the image without a registry credential, so no token is needed and
+  nothing expires. If the image ever moves to a private package, Render needs a registry credential that can read it,
+  named in `render.yaml` under `image.creds`.
 - **Blueprint.** Changes to `render.yaml` take effect when the Blueprint syncs in Render.
 - **Deploy hooks.** Each service has one (Settings > Deploy Hook). They're stored only as the
   `staging` environment secrets `RENDER_BACKEND_DEPLOY_HOOK_URL` and `RENDER_FRONTEND_DEPLOY_HOOK_URL` in GitHub.
@@ -63,8 +59,7 @@ The new owner (the sponsor, the department, or next year's team) takes over the 
    owner as Admin, and ask Render support whether the creator role can be handed over. Check which plan the
    workspace is on (Billing) before choosing.
 2. **New workspace** (the usual route): copy the `sync: false` environment variables across (MongoDB, SMTP), generate new
-   deploy hooks, and save them as the `staging` environment secrets in GitHub. If the image package is private, give the
-   new workspace a registry credential that can read it. If the service URLs change,
+   deploy hooks, and save them as the `staging` environment secrets in GitHub. If the service URLs change,
    update `FRONTEND_URL` and `REACT_APP_API_URL` in `render.yaml` and the URLs in `cd.yml`,
    `scripts/render-deploy.js` and `promote.yml`.
 3. **Atlas and Mailtrap.** Add the new owner as a project owner, or move the data and credentials to their
