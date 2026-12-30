@@ -19,7 +19,7 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.24.10",
+    "mongoose": "^8.24.14",
     "multer": "^2.0.2",
     "nodemailer": "^10.6.1"
   },
